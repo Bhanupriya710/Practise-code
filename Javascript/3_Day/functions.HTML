@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 🔹 What are Functions?
+
+Functions are like small machines in programming.
+
+They take some input (optional).
+
+Do some work inside.
+
+And give back an output (optional).
+
+You can reuse them again and again without rewriting the same steps. 
+
+Example :- Coffee Machine ☕
+
+You press the button (calling the function).
+
+The machine takes water + coffee beans (input).
+
+It brews the coffee (processing).
+
+You get a cup of coffee (output).
+
+👉 Just like a function, you don’t make coffee step by step every time. You just "call" the machine.
+-->
+
+<script>
+// A simple function
+function add(a, b) {
+  return a + b;
+}
+
+// Calling (using) the function
+console.log(add(2, 3));
+console.log(add(10, 20)); 
+
+// Javascript Functions Syntax
+// p1,p2,p3 are parameters here
+//return keyword is use to send a value back
+function name(p1, p2, p3) {
+  let result = p1+p2+p3;
+  // code to run
+  return result;  
+}
+
+console.log(name);
+// 📌 Explanation
+
+// function keyword → tells JavaScript you are creating a function.
+// name → the name of the function (like naming your recipe).
+// (p1, p2, p3) → parameters (inputs, like ingredients).
+// { code } → the body (steps to prepare the dish).
+// return → sends back a result (like serving the dish).
+//Example :- Making Juice 🥤
+
+function makeJuice(fruit1, fruit2) {
+  return "Juice made with " + fruit1 + " and " + fruit2;
+}
+
+console.log(makeJuice("Mango", "Orange")); 
+
+// 👉 Here:
+
+//1. function = recipe
+
+//2.  makeJuice = function name
+
+//3.  fruit1, fruit2 = parameters (ingredients)
+
+//4.  { return ... } = making + serving the juice
+
+//5.  console.log(...) = drinking (using the output)
+
+// 🔹 Function Invocation ()
+
+// A function only runs when it is called (invoked).
+// The () operator is like pressing the START button on a machine.
+
+// 🔹 Ways a Function Can Be Invoked
+
+// 1. Called from JavaScript code
+
+// Like dialing a number on your phone 📱 to make a call.
+
+function greet() {
+  console.log("Hello, welcome!");
+}
+
+greet();  // Function is invoked here
+
+// 2. Invoked by an Event (user action)
+
+// Like pressing a button on a remote 📺 – only works when the button is clicked.
+
+// <button onclick="sayHi()">Click Me</button>
+
+
+function sayHi() {
+  alert("Hi, you clicked the button!");
+}
+
+// 3. Self-Invoked (runs automatically)
+
+// Like a microwave with auto-start – it begins as soon as you close the door.
+
+(function () {
+  console.log("I run automatically!");
+})();
+
+// 🔹 When to Use What in Function Invocation
+// 1. Normal Function Call (greet();)
+
+// ✅ Use when you want your function to run immediately from code.
+
+// Best for calculations, reusable logic, helper functions.
+
+// 2. Event-Based Function Call (onclick, onchange, etc.)
+
+// ✅ Use when you want the function to run only after a user does something.
+
+// Best for interactivity (button clicks, typing, submitting forms).
+
+// 3. Self-Invoked Function (IIFE)
+
+// ✅ Use when you want a function to run automatically once, without being called separately.
+
+// Best for setup code, initialization, private logic.
+
+// JavaScript Arrow Functions?
+
+// Arrow functions are a shorter way to write functions in JavaScript.
+// They use the => symbol (called a “fat arrow”).
+
+// Normal Function
+function add(a, b) {
+  return a + b;
+}
+
+// Arrow Function
+const sum = (a, b) => {
+  return a + b;
+};
+
+// 🔹 Simplified Rules
+
+// 1. If there’s only one line of code, you can remove {} and return.
+
+const plus = (a, b) => a + b;
+console.log(plus(5, 10)); // 15
+
+// 2. If there’s only one parameter, you can remove ():
+
+const square = n => n * n;
+console.log(square(4)); // 16
+
+// 3. If there are no parameters, you must use ():
+
+const sayHlo = () => console.log("Hello!");
+sayHlo(); // Hello!
+
+// 🔹 Local Variables in JavaScript
+
+// Variables declared inside a function are called local variables.
+
+// They only exist inside that function.
+
+// They are created when the function runs and deleted when the function ends.
+
+// You can reuse the same variable name in different functions without conflict.
+
+//here we have declared message inside the function means it has became a local variable with function or local scope when we call it outside the function it will show error
+
+function greet() {
+  let message = "Hello from inside the function! here";
+  console.log(message);
+}
+
+greet(); // Output: Hello from inside the function!
+// console.log(message); // ❌ Error: message is not defined
+
+//👉 Here message is a local variable. It lives only inside greet() and cannot be used outside.
+
+
+//🔹 Multiple Functions with Same Local Variable Name
+
+function car() {
+  let color = "Red";
+  console.log("Car color: " + color);
+}
+
+function bike() {
+  let color = "Blue";
+  console.log("Bike color: " + color);
+}
+
+car();   // Car color: Red
+bike();  // Bike color: Blue
+
+//👉 Both functions use color, but they don’t interfere with each other because each color is local.
+
+// 🔹 Parameters vs. Arguments in JavaScript
+// ✅ Parameters
+
+// Parameters are like placeholders (labels) in the function definition.
+
+// They tell the function what kind of input it expects.
+
+// Think of them as empty boxes waiting to be filled.
+
+// ✅ Arguments
+
+// Arguments are the actual values you pass into the function when calling it.
+
+// They are the real things that go inside the boxes (parameters).
+
+function greet( name) {   // "name" is a parameter
+  console.log("Hello " + name);
+}
+
+greet("Alice"); // "Alice" is an argument
+greet("Bob");   // "Bob" is an argument
+greet(4);   //it is also taking 4 
+greet("4");
+greet(0.4);
+
+console.log(greet);//if we try to print a function 
+
+// 👉 Here:
+
+// name → Parameter (placeholder in the function definition).
+// "Alice" and "Bob" → Arguments (actual values passed when function is invoked).
+// Example :- Pizza Order 🍕
+// Parameter: “topping” (in the menu recipe).
+// Argument: “Cheese” or “Pepperoni” (what customer actually orders).
+
+function add(x, y) {  // x and y are parameters
+  return x + y;
+}
+
+console.log(add(5, 10)); // 5 and 10 are arguments
+console.log(add(20, 30)); // 20 and 30 are arguments
+
+
+// JAVASCRIPT IS DYNAMICALLY(means variable type is flexible) TYPED WE DONT DECLARE THE TYPE OF VARIABLE ,, THE TYPE IS DECIDED AUOMATICALLY AT RUNTIME BASED ON VALUE WE ASSIGN 
+
+</script>
+</body>
+</html>

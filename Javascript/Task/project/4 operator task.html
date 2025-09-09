@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- printing all operators in js -->
+    <script>
+        let a = 10;
+        let b = 50; // assigning values (= is an asignment operator)
+        console.log("a = 10");
+        console.log("a = 50");
+
+        console.log("         Assignment operators")
+        console.log("a = : " + a);
+        a += 5;
+        console.log("a += 5 : " + a);
+        b -= 7;
+        console.log("b -= 7 : " + b);
+        a *= 2;
+        console.log("a *= 2 : " + a);
+
+        console.log("         after assignment operators:");
+        console.log("           a = : " + a);
+        console.log("           b = : " + b);
+        console.log("         Arithmetic operators")
+
+        console.log("addition is :" + (a + b));
+        console.log("difference is :" + (a - b));
+        console.log("multiplication is :" + (a * b));
+        console.log("division is :" + (a / b));
+        console.log("Percentage is :" + (a % b));
+        console.log("exponentiation is :" + (a ** b));
+
+
+        console.log("         Logical operators")
+
+        console.log("And operator :" + (a && b)); //AND it return 43 because both values are truthy means none of the value is zero,,it is used to check if both conditions are true (if both true then only answer is true )
+
+        console.log("or operator :" + (a || b)); //or it checks if one operator is truthsy ,,,  it return first true value it finds all numbers are true except (0, empty string,null,undefined,nan)
+        console.log("not operator :" + (!b)); //not
+
+        console.log("         Comparison operators operators")
+
+
+        console.log("Not equal to is :" + (a != b));//not equal
+        console.log("strict Not equal to is :" + (a !== b));// strict not equal
+        console.log("Is equals too is :" + (a == b)); //equal to
+        console.log("Strict is equal to is :" + (a === b)); //strict equal to
+        console.log("Greater than is :" + (a > b)); // greater than
+        console.log("Less than is :" + (a < b)); //less than
+        console.log("greater than equal to :" + (a >= b)); // greater than equal to
+        console.log("Less than equal to :" + (a <= b)); //less than equal to
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript EVENTS and dom manipulation</title>
+</head>
+
+<body>
+  <!-- on click event -->
+
+  <button onclick="document.getElementById('demo1').innerHTML=Date()">The time is?</button>
+  <p id="demo1"></p>
+
+  <!-- using this keyword -->
+
+  <button onclick="this.innerHTML=Date()">the time is :</button>
+  <!-- whatever change happen in browser is called an Event -->
+  <!-- document means we are taking this from document  -->
+
+
+
+  <p id="result"> click here to add</p>
+  <button onclick="document.getElementById('result').innerText= hello ">click here</button>
+
+  <script>
+    function add(a, b) {
+      console.log(a + b);
+    }
+    add(4, 5)
+
+   
+                       // TEMPLATE STRINGS
+
+    // (template literals means back tick)
+
+    // example of text.length
+    // backslash escape character
+
+    let a = `i am "from" varanda`;//if we want to use double colon inside string we can use backtick
+    console.log(a);
+
+
+
+
+
+  </script>
+</body>
+
+</html>

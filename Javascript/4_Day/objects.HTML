@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBJECTS</title>
+</head>
+
+<body>
+    <!-- Primitive datatype are the basic,simple type:number,string,boolean,undefined,null,etc -->
+    <!-- 
+   undefined :- is both type and value it means variable has been declared but has not been assigned a value
+
+   null means intentional absence of any value,,we set it when we want a variable to be empty
+    
+     -->
+
+    <!-- primitive dayatype ko chd ke everything is object -->
+    <!-- an object is like a box where you can store anything -->
+
+
+    <!-- an object has its properties and methods (functions inside an object) -->
+
+    <!-- types of scopes -->
+    <!-- 
+    1.globall scope:var declared outside of a function or block,,it can be used anywhere
+
+    2.block scope:var declared inside if else loops and it is only accessible in that block
+
+     3.function scope : variable defined inside a function are only accessible inside it
+
+     4.object scope: an object is accessible whereever it is defined (global or local0
+     
+     5.function inside object:live in the object's scope and access properties with it)
+      
+     -->
+
+
+
+     
+
+    <script>
+        
+        // const : a keyword declares a const variable
+        // car: the name of the variable
+        // {}:defines an object literal
+        //  property "name" has value = flat
+
+        const car = {
+            name: "flat",
+            model: "500",
+            color: "white",
+            start: function () { console.log("car started"); },
+            // property START is a funtion 
+            drive: function () { console.log("car is driving"); },
+        };
+
+        console.log(car, name);//here name will not get print because we have not type car name js will try to find separate var named as name because we have not specified we want the car object var
+
+        console.log(car.name);
+        car.start();
+        car.drive();
+    </script>
+</body>
+
+</html>

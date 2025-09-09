@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TEMPLATE STRINGS</title>
+</head>
+
+<body>
+    <P id="demo"></P>
+    <p id="demo1"> </p>
+
+    <script>
+        let firstname = "bhanu";
+        let lastname = "priya";
+        // $ :- it is way to put variables value inside a string
+        //here ${firstname} means take the value of firstname and put it inside string
+        let text = `welcome ${firstname}, ${lastname}!`;
+        //there should ne no space btween $ and firstname
+        document.getElementById('demo').innerHTML = text;
+
+        // ///////////////////////////////////////////////////////////////
+
+        let price = 10;
+        let VAT = 0.25;
+        let total = `total: ${(price * (1 + VAT)).toFixed(2)}`;
+        document.getElementById('demo1').innerHTML = total;
+    </script>
+</body>
+
+</html>
