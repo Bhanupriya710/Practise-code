@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Methods</title>
+</head>
+
+<body>
+    <h2>Array Shift</h2>
+
+    <p id="demo"></p>
+    <script>
+        const fruits = ["Banana", "Grapes", "Guava", "Apple", "mango"];
+
+        let fruit = fruits.shift();
+        // removed fruit from starting i.e Banana
+        
+        document.getElementById("demo").innerHTML = "Removed Fruit :" +  fruit + "<br> Remaining fruit :"+ fruits;
+    </script>
+</body>
+
+</html>
