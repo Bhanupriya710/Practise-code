@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+</head>
+
+<body>
+    <h2>Array Copywithin</h2>
+    <p id="demo"></p>
+    <script>
+        const books = ["maths", "science", "history", "english"];
+        books.copyWithin(2, 0);
+          //   copyWithin(index, deletecount)
+        // 2 mtlb copy kidhr ko krna hai(mtl yhn pe copy krna hAI) and 0 mntlb khn se copy krna hai 
+
+        // books.copyWithin(3,0,3);
+        // end value mai end khn krna hai vo dala hai mtlb 1 mtln sirf 1 element ko copy krna hai 2 mtln do(2)element ko copy krna hai  
+      
+
+
+        document.getElementById("demo").innerHTML = books;
+        // it does not increase array length
+
+    </script>
+</body>
+
+</html>

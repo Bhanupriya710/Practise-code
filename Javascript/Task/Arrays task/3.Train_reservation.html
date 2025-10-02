@@ -1,0 +1,247 @@
+<!-- OM NAMAH SHIVAYA! -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Reservation System</title>
+</head>
+<style>
+    h1 {
+        text-align: center;
+        font-size: 50px;
+        color: rgb(217, 234, 234);
+    }
+
+    .one {
+        font-size: 70px;
+        margin-top: 300px;
+        -webkit-text-fill-color: rgb(195, 195, 220);
+    }
+
+    .wrapper {
+        border: 4px solid rgb(255, 255, 255);
+        margin-top: 7px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 760px;
+        width: 700px;
+        margin-left: 25px;
+        float: left;
+    }
+
+    .wrapper::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box1 {
+        margin-top: 20px;
+        border-radius: 7px;
+        height: 350px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+    }
+
+    .box2 {
+        margin-top: 20px;
+        border-radius: 7px;
+        height: 350px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+    }
+
+    .box3 {
+        border-radius: 7px;
+        height: 350px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+        margin-top: 20px;
+    }
+
+    .box4 {
+        border-radius: 7px;
+        height: 350px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+        margin-top: 20px;
+    }
+
+    .box1::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box2::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box3::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box4::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+</style>
+<h1>Train Reservation System</h1>
+
+<body style="background-color: rgb(22, 29, 36);font-family:cursive;color:white;">
+    <div class="wrapper">
+        <div class="box1">
+            <img src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\train.webp"
+                alt="can't load" height="350px" width="300px">
+
+        </div>
+        <div class="box2"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\train2.webp"
+                alt="cc" height="350px" width="320px">
+
+
+        </div>
+        <div class="box3"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\train3.webp"
+                alt="cc" height="350px" width="300px">
+
+        </div>
+        <div class="box4"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\train4.webp"
+                alt="cc" height="350px" width="320px">
+
+        </div>
+    </div>
+
+    <h1 class="one">
+        Passenger Data
+    </h1><br>
+    <br>
+    <div class="result"
+        style="border: 2px solid darkslategrey; border-radius: 17px;width:700px;display: inline-block;margin-left: 25px;text-align: center;">
+
+
+        <button onclick="showPassengers()">1. Passenger List</button>
+        <button onclick="findSeniors()">2. Senior Citizens (60+)</button>
+        <button onclick="makeUpper()">3. Uppercase Name</button>
+        <button onclick="sumAges()">4. Total Age (reduce)</button>
+        <button onclick="sumAgesReverse()">5. Total Age (reduceRight)</button>
+        <button onclick="allAdultsCheck()">6. Check All Adults </button>
+        <button onclick="hasMinor()">7. Check Any Minor (&lt;18)</button>
+        <button onclick="seatsToArray()">8. Convert Seat String → Array</button>
+        <button onclick="addWithSpread()">9. Add Extra (spread)</button>
+        <button onclick="splitFirstRest()">10. Separate First & Rest</button>
+
+
+        <!-- Result  -->
+        <hr />
+
+        <h3>Results</h3>
+
+        <p id="result1">1. Passenger List: --</p>
+        <p id="result2">2. Senior Citizens: --</p>
+        <p id="result3">3. Uppercase Names: --</p>
+        <p id="result4">4. Total Age (reduce): --</p>
+        <p id="result5">5. Total Age (reduceRight): --</p>
+        <p id="result6">6. All Adults?: --</p>
+        <p id="result7">7. Any Minor?: --</p>
+        <p id="result8">8. Seat String → Array: --</p>
+        <p id="result9">9. After Spread Add: --</p>
+        <p id="result10">10. First & Rest: --</p>
+    </div>
+
+    <script>
+        // Passenger
+        const names = ["Asha", "Ramesh", "Meera", "Suresh", "Lakshmi"];
+        const ages = [25, 72, 16, 60, 34];
+        const seats = [12, 13, 14, 15, 16];
+        const genders = ["F", "M", "F", "M", "F"];
+
+        //  Passenger List
+        function showPassengers() {
+            let out = "";//variable as empty string
+            for (let i = 0; i < names.length; i++) {
+                out += "Passenger: " + names[i] + " | Age: " + ages[i] + " | Seat: " + seats[i] + " | Gender: " + genders[i] + "<br>";
+            }
+            // array name ke index i ka item lo
+            document.getElementById('result1').innerHTML = out;
+        }
+
+        //  Senior Citizens
+        function findSeniors() {
+            const seniors = names.filter((_, idx) => ages[idx] >= 60);
+            // filter har ek element ko check krta hai and jo condition true hoti hai unko naya array mai add krta hai 
+            // => arrow function condition define krta hai
+            document.getElementById('result2').innerText =
+                "2. Senior Citizens: " + seniors;
+        }
+
+        // Uppercase Names
+        function makeUpper() {
+            const upper = names.map(n => n.toUpperCase());
+            document.getElementById('result3').innerText = "3. Uppercase Names: " + ", ";
+        }
+
+        //  Total Age
+        function sumAges() {
+            const total = ages.reduce((acc, cur) => acc + cur, 0);
+            document.getElementById('result4').innerText = "4. Total Age (reduce): " + total;
+        }
+
+        //   Age in Reverse
+        function sumAgesReverse() {
+            const totalRight = ages.reduceRight((acc, cur) => acc + cur, 0);
+            document.getElementById('result5').innerText = "5. Total Age (reduceRight): " + totalRight;
+        }
+
+        //  Adults
+        function allAdultsCheck() {
+            const allAdults = ages.every(a => a >= 18);
+            document.getElementById('result6').innerText = "6. All Adults (age ≥ 18)? " + allAdults;
+        }
+
+        //  Minors
+        function hasMinor() {
+            const anyMinor = ages.some(a => a < 18);
+            document.getElementById('result7').innerText = "7. Any Minor (age < 18)? " + anyMinor;
+        }
+
+        //  Seat Numbers
+        function seatsToArray() {
+            const seatStr = "12,13,14,15";
+            const seatArr = Array.from(seatStr.split(','), s => Number(s));
+            document.getElementById('result8').innerText = "8. Converted Seats: [" + seatArr.join(", ") + "]";
+        }
+
+        // Add Extra Passengers (Spread)
+        function addWithSpread() {
+            const newNames = [...names, "Rahul", "Sita"];
+            document.getElementById('result9').innerText = "9. After Spread Add: " + ", ";
+        }
+
+        //  Separate First Passenger (Rest)
+        function splitFirstRest() {
+            const [first, ...rest] = names;
+            document.getElementById('result10').innerText = "10. First: " + first + " | Rest: " + ", ";
+        }
+
+    </script>
+
+
+
+
+</body>
+
+</html>

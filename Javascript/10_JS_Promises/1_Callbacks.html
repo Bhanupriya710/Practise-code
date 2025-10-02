@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Promises</title>
+</head>
+
+<body>
+    <!-- callback is just a function that you pass into other function -->
+    <p id='demo'></p>
+
+    <!-- <script>
+        function displayresult(some) {
+            document.getElementById('demo').innerHTML += some + " <br>";
+        }
+
+        function calculate(num1, num2, callback) {
+            let result = num1 + num2;
+            callback(result); //calls back display function
+        }
+        calculate(6, 1, displayresult);
+    </script> -->
+
+<script>
+    const mynumbers = [4 ,1 ,-7,8,-5,7,-8];
+
+    function removeneg(numbers, callback){
+        const myarray=[];
+        for(const x of numbers){
+            if (callback(x)){
+                myarray.push(x);
+            }
+        }
+        return myarray;
+    }
+
+    const posnumbers = removeneg(mynumbers, (x) => x >=0);
+    document.getElementById('demo').innerHTML = posnumbers;
+</script>
+    
+</body>
+
+</html>

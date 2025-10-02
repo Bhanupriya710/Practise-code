@@ -1,0 +1,131 @@
+<!-- OM NAMAH SHIVAYA! -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Result Analyzer ;)</title>
+</head>
+
+<style>
+  h1 {
+    text-align: center;
+    font-size: 45px;
+    color: darkslategrey;
+  }
+
+  body {
+    background-color: rgb(230, 240, 250);
+    font-family: cursive;
+  }
+
+  .wrapper {
+    border: 3px solid rgb(140, 140, 170);
+    border-radius: 10px;
+    width: 750px;
+    margin: auto;
+    padding: 20px;
+    background: white;
+  }
+
+  button {
+    margin: 5px;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: rgb(130, 130, 194);
+    color: white;
+    cursor: pointer;
+  }
+
+  p {
+    border: 1px solid darkslategrey;
+    border-radius: 7px;
+    padding: 6px;
+    margin: 5px;
+    background: rgb(240, 245, 250);
+  }
+</style>
+
+<body>
+  <h1>School Result Analyzer</h1>
+  <div class="wrapper">
+    <h2>Students: Rahul, Priya, Aman, Rahul, Neha</h2>
+    <h2>Marks: 25, 35, 45, 60, 75</h2>
+
+    <!-- indexOf and lastIndexOf -->
+    <button onclick="first()">Index Of</button>
+    <p id="indexOf">Find First Rahul</p>
+
+    <button onclick="last()">Last Index Of</button>
+    <p id="lastIndex">Find Last Rahul</p>
+
+    <!-- includes -->
+    <button onclick="enroll()">Includes</button>
+    <p id="includes">Check if Neha is enrolled</p>
+
+    <!-- find and findIndex -->
+    <button onclick="pass()">Find</button>
+    <p id="find">Find First Student with marks > 40</p>
+
+    <button onclick="passIndex()">Find Index</button>
+    <p id="findIndex">Find Index of First Passing Student</p>
+
+    <!-- findLast and findLastIndex -->
+    <button onclick="lastAbove()">Find Last</button>
+    <p id="findLast">Find Last Student Scoring > 50</p>
+
+    <button onclick="lastPass()">Find Last Index</button>
+    <p id="findLastIndex">Find Last Passing Student Index</p>
+  </div>
+
+  <script>
+    const students = ["Rahul", "Priya", "Aman", "Rahul", "Neha"];
+    const marks = [25, 35, 45, 60, 75];
+
+    // indexOf
+    function first() {
+      let idx = students.indexOf("Rahul");
+      document.getElementById("indexOf").innerHTML = "First Rahul is at Index :--> " + idx;
+    }
+
+    // lastIndexOf
+    function last() {
+      let idx = students.lastIndexOf("Rahul");
+      document.getElementById("lastIndex").innerHTML = "Last Rahul is at Index :--> " + idx;
+    }
+
+    // includes
+    function enroll() {
+      let ans = students.includes("Neha");
+      document.getElementById("includes").innerHTML = "Is Neha enrolled? :--> " + ans;
+    }
+
+    // find
+    function pass() {
+      let found = marks.find(m => m > 40);
+      document.getElementById("find").innerHTML = "First Student Passing (marks > 40):--> " + found;
+    }
+
+    // findIndex
+    function passIndex() {
+      let idx = marks.findIndex(m => m > 40);
+      document.getElementById("findIndex").innerHTML = "Index of First Passing Student:--> " + idx;
+    }
+
+    // findLast
+    function lastAbove() {
+      let found = marks.findLast(m => m > 50);
+      document.getElementById("findLast").innerHTML = "Last Student Scoring > 50:--> " + found;
+    }
+
+    // findLastIndex
+    function lastPass() {
+      let idx = marks.findLastIndex(m => m > 40);
+      document.getElementById("findLastIndex").innerHTML = "Index of Last Passing Student:--> " + idx;
+    }
+  </script>
+</body>
+
+</html>

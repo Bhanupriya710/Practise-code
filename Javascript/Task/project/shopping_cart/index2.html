@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Shopping Cart</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
   <style>
     body {
       font-family: Arial;
       background: white;
-      color: #5C4033; /* chocolate brown */
+      color: #5C4033; 
     }
     header {
       background: #5C4033;
@@ -33,13 +37,17 @@
       margin: 10px;
       padding: 10px;
     }
+    .remove-btn {
+      background-color: #dc3545;
+      color: white;
+    }
   </style>
 </head>
 <body>
 
   <header>🛒 My Shopping Cart</header>
 
-  <!-- Search -->
+  <!-- Searchbar -->
   <p style="text-align:center;">
     <input type="text" id="search" placeholder="Search..." oninput="searchProduct()">
   </p>
@@ -49,19 +57,19 @@
     <div class="product" id="mobile">
       <h3>Mobile</h3>
       <p>Price: Rs 1200</p>
-      <button onclick="addMobile()">Add to Cart</button>
+      <button onclick="addToCart('mobile')">Add to Cart</button>
     </div>
 
     <div class="product" id="laptop">
       <h3>Laptop</h3>
       <p>Price: Rs 3000</p>
-      <button onclick="addLaptop()">Add to Cart</button>
+      <button onclick="addToCart('laptop')">Add to Cart</button>
     </div>
 
     <div class="product" id="headphones">
       <h3>Headphones</h3>
       <p>Price: Rs 800</p>
-      <button onclick="addHeadphones()">Add to Cart</button>
+      <button onclick="addToCart('headphones')">Add to Cart</button>
     </div>
   </div>
 
@@ -73,24 +81,33 @@
   </div>
 
   <script>
-    // quantities
+    // quantity
     let mobileQty = 0;
     let laptopQty = 0;
     let headphonesQty = 0;
 
-    // add functions
-    function addMobile() {
+    // add 
+   function addToCart(product) {
+    if (product === 'mobile') {
       mobileQty++;
-      showCart();
-    }
-    function addLaptop() {
+    } else if (product === 'laptop') {
       laptopQty++;
-      showCart();
-    }
-    function addHeadphones() {
+    } else if (product === 'headphones') {
       headphonesQty++;
-      showCart();
     }
+    showCart();
+  }
+
+  function remove(product){
+    if(product === 'mobile'){
+      mobileQty = 0;
+    } else if(product =='laptop'){
+      laptopQty = 0;
+    } else if(product == 'headphones'){
+      headphonesQty = 0;
+    }
+    showCart();
+  }
 
     // show cart
     function showCart() {
@@ -100,21 +117,21 @@
 
       if (mobileQty > 0) {
         let sub = 1200 * mobileQty;
-        cartText += "Mobile - Rs 1200 x " + mobileQty + " = Rs " + sub + "<br>";
+        cartText += "Mobile - Rs 1200 x " + mobileQty + " = Rs " + sub +" <button class='remove-btn' onclick='remove(\'mobile'\)'>Remove</button>" + "<br>";
         totalItems += mobileQty;
         totalPrice += sub;
       }
 
       if (laptopQty > 0) {
         let sub = 3000 * laptopQty;
-        cartText += "Laptop - Rs 3000 x " + laptopQty + " = Rs " + sub + "<br>";
+        cartText += "Laptop - Rs 3000 x " + laptopQty + " = Rs " + sub +" <button class='remove-btn' onclick='remove(\'laptop'\)'>Remove</button>"+ "<br>";
         totalItems += laptopQty;
         totalPrice += sub;
       }
 
       if (headphonesQty > 0) {
         let sub = 800 * headphonesQty;
-        cartText += "Headphones - Rs 800 x " + headphonesQty + " = Rs " + sub + "<br>";
+        cartText += "Headphones - Rs 800 x " + headphonesQty + " = Rs " + sub +" <button class='remove-btn' onclick='remove(\'headphones'\)'>Remove</button>"+ "<br>";
         totalItems += headphonesQty;
         totalPrice += sub;
       }
@@ -124,11 +141,14 @@
       }
 
       document.getElementById("cartItems").innerHTML = cartText;
-      document.getElementById("total").innerHTML = "Total Items: " + totalItems + ", Total Price: Rs " + totalPrice;
+      // document.getElementById("total").innerHTML = "Total Items: " + totalItems + ", Total Price: Rs " + totalPrice;
+      document.getElementById("total").innerHTML = `Total Items: ${totalItems} , Total Price: Rs  ${totalPrice}`;
     }
 
     // search function
     function searchProduct() {
+    
+
       let text = document.getElementById("search").value.toLowerCase();
 
       // show all first
@@ -136,7 +156,7 @@
       document.getElementById("laptop").style.display = "block";
       document.getElementById("headphones").style.display = "block";
 
-      // hide if not matching
+      // hide 
       if (text !== "" && !("mobile".startsWith(text))) {
         document.getElementById("mobile").style.display = "none";
       }

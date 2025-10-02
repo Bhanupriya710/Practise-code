@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods delete method</title>
+</head>
+
+<body>
+    <h2>Array Delete</h2>
+    <p id="demo"></p>
+    <script>
+        const students = ["John","sara","mike"];
+
+        delete students[1];
+        let two = students[1];
+
+        document.getElementById("demo").innerHTML = students + "<br> seat two is now empty:" + students + "<br> " +two;
+        //here the sara one array is deleted and when we try to print it give output undefined 
+    </script>
+</body>
+
+</html>

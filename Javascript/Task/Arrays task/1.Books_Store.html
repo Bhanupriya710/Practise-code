@@ -1,0 +1,317 @@
+<!-- OM NAMAH SHIVAYA! -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store ;)</title>
+</head>
+<style>
+    h1 {
+        text-align: center;
+        font-size: 50px;
+        color:darkslategrey;
+    }
+
+    .one {
+        font-size: 70px;
+        margin-top: 300px;
+        -webkit-text-fill-color: rgb(109, 109, 206);
+    }
+
+    .wrapper {
+        border: 4px solid rgb(140, 140, 170);
+        margin-top: 7px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 760px;
+        width: 700px;
+        margin-left: 25px;
+        float: left;
+    }
+
+    .wrapper::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box1 {
+        border: 2px solid rgb(140, 140, 170);
+        margin-top: 50px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 300px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+    }
+
+    .box2 {
+        border: 2px solid rgb(140, 140, 170);
+        margin-top: 50px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 300px;
+        width: 300px;
+        float: left;
+        margin-left: 20px;
+    }
+
+    .box3 {
+        border: 2px solid rgb(140, 140, 170);
+        margin-top: 50px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 300px;
+        width: 300px;
+        float: left;
+        margin-left: 25px;
+    }
+
+    .box4 {
+        border: 2px solid rgb(140, 140, 170);
+        margin-top: 50px;
+        border-radius: 7px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        height: 300px;
+        width: 300px;
+        float: left;
+        margin-left: 25px;
+    }
+
+    .box1::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box2::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box3::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+
+    .box4::after {
+        content: '';
+        display: block;
+        float: clear;
+    }
+</style>
+<h1>Welcome to My Book Store</h1>
+
+<body style="background-color: rgb(225, 236, 247);font-family:cursive">
+    <div class="wrapper">
+        <div class="box1">
+            <img src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\hindi.jpg"
+                alt="can't load" height="200px" width="200px"
+                style="align-items: center; margin-left: 45px; margin-top: 20px;">
+
+
+
+            <p id="hindi" style="text-align: center; font-size: 30px; background-color: rgb(130, 130, 194);border-radius:4px;color:white;width:200px;">HINDI</p>
+
+
+        </div>
+        <div class="box2"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\english.jpg"
+                alt="cc" height="200px" width="200px" style="align-items: center; margin-left: 45px; margin-top: 20px;">
+
+
+
+            <p id="english" style="text-align: center; font-size: 30px; background-color:rgb(130, 130, 194);border-radius:4px;color:white;width:200px;">ENGLISH
+            </p>
+
+
+        </div>
+        <div class="box3"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\history.jpg"
+                alt="cc" height="200px" width="200px" style="align-items: center; margin-left: 45px; margin-top: 20px;">
+
+
+
+            <p id="history" style="text-align: center; font-size: 30px; background-color:rgb(130, 130, 194);border-radius:4px;color:white;width:200px;">HISTORY
+            </p>
+
+
+        </div>
+        <div class="box4"><img
+                src="C:\Users\BhanuPriya\Desktop\full stack training\Full stack\Javascript\Task\Arrays task\science.jpg"
+                alt="cc" height="200px" width="200px" style="align-items: center; margin-left: 45px; margin-top: 20px;">
+
+
+
+            <p id="science" style="text-align: center; font-size: 30px; background-color: rgb(130, 130, 194);border-radius:4px;color:white;width:200px;">SCIENCE
+            </p>
+
+
+        </div>
+    </div>
+
+    <h1 class="one">Books<br> Available In My Store <:--</h1>
+  <br>
+  <div class="result" style="border: 2px solid darkslategrey; border-radius: 17px;width:700px;display: inline-block;margin-left: 25px;text-align: center;">
+    
+    <h2>Books IN Cart : <br>
+    Hindi , English , History , science</h2>
+
+    <!-- PUSH METHOD  -->
+    <button onclick="add()">PUSH</button>
+     <p id="push">Add new Arrival</p>
+
+
+    <!-- Unshift -->
+     <button onclick="front()">Unshift</button>
+     <p id="unshift">Add Arrival in Front </p>  
+
+     <!-- pop  -->
+      <button onclick="remove()">Pop</button>
+     <p id="pop">Remove Last Book </p> 
+
+      <!-- shift -->
+       <button onclick="removes()">shift</button>
+     <p id="shift">Remove first book Book </p> 
+
+     <!-- SPLICE -->
+      <button onclick="splice()">splice</button>
+     <p id="splice">Remove Front Book </p> 
+
+     <!-- concat -->
+      <button onclick="con()">Concat</button>
+     <p id="concat">Add New Books Array To Old BOOks  </p> 
+
+     <!-- nested array usinf flat -->
+       <button onclick="flt()">Flat</button>
+     <p id="flat">Combine Books  </p>
+
+     <!-- slice method -->
+      <button onclick="slc">Slice</button>
+     <p id="slice">Small section of Books  </p>
+
+     <!-- to string and join -->
+ <button onclick="to()">To string & Join</button>
+     <p id="join">Join the Books  </p>
+
+<!-- length method -->
+  <button onclick="lngth()">Length</button>
+     <p id="length">Find Total Number of Books</p>
+
+     <!-- splice for adding -->
+       <button onclick="update()">Splice for Adding</button>
+     <p id="spli">Update the Books list</p>
+
+     <!-- copyWithin -->
+      <button onclick="cpy()">CopyWithin</button>
+     <p id="copy">Copy Part of Books Inside Same Array</p>
+
+    <!-- for each for list showing  -->
+     <button onclick="each()">For Each</button>
+     <ul id="foreach">Display Books with Its Position</ul>
+  </div>
+  
+
+
+  
+
+  <script>
+    const books = ["hindi","english","history","science"];
+
+    function add(){
+        let math = books.push("maths");
+        document.getElementById('push').innerHTML= "After Adding New Arrival:-->" + books;
+    }
+    
+    function front(){
+        let physics=books.unshift("Physics");
+        document.getElementById('unshift').innerHTML= "After Adding New Arrival in front :-->" + books;
+    }
+
+    function remove(){
+        let one=books.pop();
+        document.getElementById('pop').innerHTML= "Removing New Arrival From end:-->" + books;
+    }
+
+    function removes(){
+        let two=books.shift();
+        document.getElementById('shift').innerHTML= "Removing New Arrival from front :-->" + books;
+    }
+
+    function splice(){
+        let three=books.splice(0,1);
+        document.getElementById('splice').innerHTML= "Removing Front Book:-->" + books;
+    }
+     
+    // new array
+    const book=['Biology','Geology','Anatomy','Zoology'];
+
+    // conact
+    function con(){
+         let four= books.concat(book);
+        document.getElementById('concat').innerHTML= "Adding New Arrival To Old Books:-->" + four;
+    }
+   
+//    nested array using flat
+
+     function flt(){
+         const six=["maths,science","computer,grammer"];
+        document.getElementById('flat').innerHTML= "After:-->" + six;
+    }
+    // slice
+  
+        let slc = books.slice(0,2);
+        document.getElementById('slice').innerHTML= "top selling books :-->"+ slc 
+        +" ::::   original books:-->" + books;
+
+        // to string and join
+        function to(){
+         let strng = books.toString();
+         let jon = books.join(" * ");
+         document.getElementById("join").innerHTML="Books :-->"+ strng + "  After joining ::>" + jon;
+        }
+
+        // lenth
+        function lngth(){
+            let ln = books.length;
+            document.getElementById('length').innerHTML="Total Number of Books in CArt ::-->"+ln;
+        }
+        
+        // splice for  updating
+        function update(){
+            let replace = books.splice(1,0,'French');
+            document.getElementById('spli').innerHTML="Adiing French Book At Index 1 ::----> " + "Updated Books List ::->" +books ;
+        }
+
+
+        // copyWithin
+    function cpy(){
+        // copy first 2 books and place them starting at index 2
+        books.copyWithin(2, 0, 2);
+        document.getElementById('copy').innerHTML="After copyWithin (0 to 2 copied at index 2):-->" + books;
+    }
+
+    // for each (fixed)
+    function each(){
+        let list = "";
+        books.forEach(function(item,index){
+            list += "<li>" + index + " :-> " + item + "</li>";
+        });
+        document.getElementById('foreach').innerHTML = list;
+    }
+   
+  </script>
+
+</body>
+
+</html>

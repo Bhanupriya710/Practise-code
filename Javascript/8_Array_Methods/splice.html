@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+</head>
+
+<body>
+    <h2>splice</h2>
+    <p id="demo"></p>
+    <p id="demos"></p>
+    <script>
+        const fruits=["apple","banana","mango","guava"];
+        fruits.splice(1, 0, "orange"); //add orange in 
+        // oranfge add krega 1 index pe and delet kuch nhi krega
+
+
+        document.getElementById("demo").innerHTML = "after adding:" + fruits;
+        
+        fruits.splice(1,1);//remove mango
+        //idhr 2 ka mtlb 2 index pe 1 ka mtlb ek hi element remove krna hai 
+         document.getElementById("demos").innerHTML = "after removing:" + fruits;
+
+
+    </script>
+</body>
+
+</html>
